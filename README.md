@@ -9,7 +9,7 @@ donc Stremio cherche les sources dans les addons de streams déjà installés.
 ## Installer
 
 Ouvre https://julienhem.github.io/bleach-sans-fillers/ et clique sur
-« Installer dans Stremio », ou colle cette adresse dans la recherche d'addons :
+« Install in Stremio », ou colle cette adresse dans la recherche d'addons :
 
 ```
 https://julienhem.github.io/bleach-sans-fillers/docs/manifest.json

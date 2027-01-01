@@ -94,14 +94,14 @@ const strip = Array.from({ length: TOTAL }, (_, i) => (isFiller(i + 1) ? '<i cla
 const kept = videos.length - sequel.length;
 
 const page = (manifestPath) => `<!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bleach sans fillers, addon Stremio</title>
-<meta name="description" content="Bleach sans les épisodes fillers, dans Stremio.">
-<meta property="og:title" content="Bleach sans fillers">
-<meta property="og:description" content="L'addon Stremio qui retire les ${TOTAL - kept} épisodes fillers de Bleach.">
+<title>Bleach without filler, a Stremio addon</title>
+<meta name="description" content="Watch Bleach without the filler episodes, in Stremio.">
+<meta property="og:title" content="Bleach without filler">
+<meta property="og:description" content="A Stremio addon that skips the ${TOTAL - kept} filler episodes of Bleach.">
 <style>
   :root { --paper: #f5f4f0; --ink: #141414; --soft: #5c5a55; --hot: #c8440a; }
   * { box-sizing: border-box; }
@@ -127,24 +127,24 @@ const page = (manifestPath) => `<!doctype html>
 </head>
 <body>
 <main>
-  <h1>Bleach <span>sans fillers</span></h1>
-  <p>Un addon Stremio qui garde l'histoire et retire ${TOTAL - kept} épisodes fillers. Thousand-Year Blood War suit directement la série d'origine.</p>
+  <h1>Bleach <span>without filler</span></h1>
+  <p>A Stremio addon that keeps the story and drops ${TOTAL - kept} filler episodes. Thousand-Year Blood War follows right after the original series.</p>
   <div class="strip" aria-hidden="true">${strip}</div>
-  <p class="legend">Les ${TOTAL} épisodes d'origine : ${kept} gardés (pleins), ${TOTAL - kept} retirés (creux). Avec les ${sequel.length} de Thousand-Year Blood War, il en reste ${videos.length} à regarder.</p>
-  <p><a class="btn" id="install" href="${manifestPath}">Installer dans Stremio</a></p>
+  <p class="legend">The ${TOTAL} original episodes: ${kept} kept (solid), ${TOTAL - kept} removed (gaps). Add the ${sequel.length} episodes of Thousand-Year Blood War and you have ${videos.length} to watch.</p>
+  <p><a class="btn" id="install" href="${manifestPath}">Install in Stremio</a></p>
 
-  <h2>Le bouton ne fait rien ?</h2>
-  <p>Copie cette adresse et colle-la dans la recherche d'addons de Stremio.</p>
+  <h2>Button not working?</h2>
+  <p>Copy this address and paste it into the addon search bar in Stremio.</p>
   <div class="copy">
-    <input id="url" readonly aria-label="Adresse de l'addon">
-    <button id="copy" type="button">Copier</button>
+    <input id="url" readonly aria-label="Addon address">
+    <button id="copy" type="button">Copy</button>
   </div>
 
-  <h2>À savoir</h2>
-  <p>L'addon ne contient aucune vidéo. Stremio cherche les épisodes dans les addons de sources que tu as déjà installés.</p>
-  <p>Ouvre la fiche « Bleach (sans fillers) », pas la fiche « Bleach » habituelle.</p>
+  <h2>Good to know</h2>
+  <p>This addon contains no video. Stremio looks for each episode in the stream addons you already have installed.</p>
+  <p>In Stremio, open the series called “Bleach (sans fillers)”, not the regular “Bleach” one.</p>
 
-  <footer>Projet de fan, non officiel. Liste des fillers d'après <a href="https://www.animefillerlist.com/shows/bleach">Anime Filler List</a>. <a href="https://github.com/JulienHem/bleach-sans-fillers">Code source</a></footer>
+  <footer>Unofficial fan project. Filler list based on <a href="https://www.animefillerlist.com/shows/bleach">Anime Filler List</a>. <a href="https://github.com/JulienHem/bleach-sans-fillers">Source code</a></footer>
 </main>
 <script>
   const url = new URL('${manifestPath}', location.href).href;
@@ -154,8 +154,8 @@ const page = (manifestPath) => `<!doctype html>
   document.getElementById('install').href = url.replace(/^https?:/, 'stremio:');
   button.addEventListener('click', async () => {
     field.select();
-    try { await navigator.clipboard.writeText(url); button.textContent = 'Copié'; }
-    catch { button.textContent = 'Fais Ctrl+C'; }
+    try { await navigator.clipboard.writeText(url); button.textContent = 'Copied'; }
+    catch { button.textContent = 'Press Ctrl+C'; }
   });
 </script>
 </body>
