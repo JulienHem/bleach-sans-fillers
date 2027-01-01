@@ -3,6 +3,9 @@
 Bleach sans les fillers, suivi de Thousand-Year Blood War : 254 épisodes
 (204 des 366 d'origine + 50).
 
+Une saison par arc, numérotée sans trous ; le numéro d'origine est au début de
+chaque résumé.
+
 L'addon ne fournit aucun lien vidéo. Chaque épisode garde son identifiant IMDb,
 donc Stremio cherche les sources dans les addons de streams déjà installés.
 

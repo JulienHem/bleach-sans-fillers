@@ -37,6 +37,20 @@ test('identifiants IMDb uniques, ordre de lecture et dates croissants', () => {
   }
 });
 
+test('saisons et épisodes numérotés sans trous', () => {
+  let season = 0;
+  let episode = 0;
+  for (const v of meta.videos) {
+    if (v.season !== season) {
+      assert.equal(v.season, season + 1, v.id);
+      season = v.season;
+      episode = 0;
+    }
+    assert.equal(v.episode, ++episode, v.id);
+  }
+  assert.equal(season, 15);
+});
+
 test('manifest, catalogue et fiche sont cohérents', async () => {
   const manifest = await json('manifest.json');
   const { metas } = await json(`catalog/series/${manifest.catalogs[0].id}.json`);

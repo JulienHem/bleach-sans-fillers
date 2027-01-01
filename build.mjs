@@ -4,13 +4,13 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TOTAL, isFiller, toSeasonEpisode } from './fillers.mjs';
+import { ARCS, TOTAL, isFiller, toSeasonEpisode } from './fillers.mjs';
 
 const OUT = fileURLToPath(new URL('./docs', import.meta.url));
 const ID = 'bleach-sans-fillers';
 const BLEACH = 'tt0434665';
 const TYBW = 'tt14986406';
-const TYBW_SEASON_OFFSET = 16; // saison 1 de TYBW -> saison 17 dans l'addon
+const TYBW_SEASON_OFFSET = ARCS.length; // TYBW suit le dernier arc
 
 // Dates erronées dans Cinemeta, corrigées d'après animefillerlist.com.
 const DATE_FIXES = {
@@ -27,16 +27,21 @@ async function cinemeta(imdbId) {
   return meta;
 }
 
-function toVideo(v, { season = v.season, prefix = '' } = {}) {
+const pad = (n) => String(n).padStart(2, '0');
+
+// `season` et `episode` ne servent qu'à l'affichage. L'identifiant d'origine,
+// lui, ne change jamais : c'est avec lui que Stremio cherche les sources.
+function toVideo(v, { season, episode, arc, abs }) {
+  const origin = `S${pad(v.season)}E${pad(v.episode)}${abs ? ` (#${abs})` : ''}`;
   const overview = (v.overview || v.description || '').trim();
   return {
     id: v.id,
     title: v.name || v.title,
     season,
-    episode: v.episode,
+    episode,
     released: DATE_FIXES[v.id] ?? v.released,
     thumbnail: v.thumbnail,
-    overview: [prefix, overview].filter(Boolean).join(' — '),
+    overview: [`${arc} · ${origin}`, overview].filter(Boolean).join(' — '),
   };
 }
 
@@ -50,18 +55,29 @@ if (regular.length !== TOTAL) {
 }
 
 const videos = [];
+let kept = 0;
 for (let abs = 1; abs <= TOTAL; abs++) {
-  const { season, episode } = toSeasonEpisode(abs);
-  const video = byId.get(`${BLEACH}:${season}:${episode}`);
-  if (!video) throw new Error(`Épisode ${abs} (S${season}E${episode}) absent de Cinemeta`);
-  if (!isFiller(abs)) videos.push(toVideo(video, { prefix: `Épisode ${abs}` }));
+  const original = toSeasonEpisode(abs);
+  const video = byId.get(`${BLEACH}:${original.season}:${original.episode}`);
+  if (!video) throw new Error(`Épisode ${abs} absent de Cinemeta`);
+  if (!isFiller(abs)) kept++;
 }
+ARCS.forEach((arc, i) => {
+  let episode = 0;
+  for (let abs = arc.from; abs <= arc.to; abs++) {
+    if (isFiller(abs)) continue;
+    const original = toSeasonEpisode(abs);
+    const video = byId.get(`${BLEACH}:${original.season}:${original.episode}`);
+    videos.push(toVideo(video, { season: i + 1, episode: ++episode, arc: arc.name, abs }));
+  }
+});
+if (videos.length !== kept) throw new Error(`Les arcs couvrent ${videos.length} épisodes au lieu de ${kept}`);
 
 const sequel = tybw.videos
   .filter((v) => v.season >= 1)
   .sort((a, b) => a.season - b.season || a.episode - b.episode);
 for (const v of sequel) {
-  videos.push(toVideo(v, { season: v.season + TYBW_SEASON_OFFSET, prefix: 'Thousand-Year Blood War' }));
+  videos.push(toVideo(v, { season: v.season + TYBW_SEASON_OFFSET, episode: v.episode, arc: 'Thousand-Year Blood War' }));
 }
 
 const preview = {
@@ -74,13 +90,13 @@ const preview = {
   genres: bleach.genres,
   releaseInfo: '2004-2026',
   description:
-    "Bleach sans les épisodes fillers, suivi de Thousand-Year Blood War. Les numéros d'origine sont conservés : " +
-    "les trous dans la numérotation et les saisons absentes (4, 9 et 13) sont les fillers retirés.",
+    "Bleach sans les épisodes fillers, suivi de Thousand-Year Blood War. Une saison par arc, numérotée sans trous : " +
+    "le numéro d'origine est indiqué au début de chaque résumé.",
 };
 
 const manifest = {
   id: 'community.bleach-sans-fillers',
-  version: '1.0.0',
+  version: '1.1.0',
   name: 'Bleach sans fillers',
   description: 'Bleach sans les fillers, avec les sources de tes addons de streams déjà installés.',
   logo: bleach.poster,
@@ -91,7 +107,6 @@ const manifest = {
 
 // Frise des 366 épisodes d'origine : un trait par épisode, en creux si filler.
 const strip = Array.from({ length: TOTAL }, (_, i) => (isFiller(i + 1) ? '<i class="f"></i>' : '<i></i>')).join('');
-const kept = videos.length - sequel.length;
 
 const page = (manifestPath) => `<!doctype html>
 <html lang="en">
@@ -143,6 +158,8 @@ const page = (manifestPath) => `<!doctype html>
   <h2>Good to know</h2>
   <p>This addon contains no video. Stremio looks for each episode in the stream addons you already have installed.</p>
   <p>In Stremio, open the series called “Bleach (sans fillers)”, not the regular “Bleach” one.</p>
+
+  <p>Seasons follow the story arcs and episodes are renumbered without gaps. The original number is at the start of each summary.</p>
 
   <footer>Unofficial fan project. Filler list based on <a href="https://www.animefillerlist.com/shows/bleach">Anime Filler List</a>. <a href="https://github.com/JulienHem/bleach-sans-fillers">Source code</a></footer>
 </main>
