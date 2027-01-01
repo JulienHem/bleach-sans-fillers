@@ -1,0 +1,10 @@
+# Hébergement Netlify : publie docs/ tel quel, sans étape de build.
+[build]
+  publish = "docs"
+  command = ""
+
+# Stremio lit l'addon depuis un autre domaine : CORS obligatoire.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
