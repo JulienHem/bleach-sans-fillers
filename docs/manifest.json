@@ -1,0 +1,29 @@
+{
+ "id": "community.bleach-sans-fillers",
+ "version": "1.0.0",
+ "name": "Bleach sans fillers",
+ "description": "Bleach sans les fillers, avec les sources de tes addons de streams déjà installés.",
+ "logo": "https://images.metahub.space/poster/small/tt0434665/img",
+ "types": [
+  "series"
+ ],
+ "resources": [
+  "catalog",
+  {
+   "name": "meta",
+   "types": [
+    "series"
+   ],
+   "idPrefixes": [
+    "bleach-sans-fillers"
+   ]
+  }
+ ],
+ "catalogs": [
+  {
+   "type": "series",
+   "id": "bleach-sans-fillers",
+   "name": "Bleach sans fillers"
+  }
+ ]
+}

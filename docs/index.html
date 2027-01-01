@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bleach sans fillers</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 15vh auto; padding: 0 1.5rem; background: #14110f; color: #f4efe9; }
+  a { display: inline-block; padding: .7rem 1.2rem; background: #f26a1b; color: #14110f; font-weight: 700; text-decoration: none; border-radius: 6px; }
+  code { overflow-wrap: anywhere; }
+</style>
+<h1>Bleach sans fillers</h1>
+<p>254 épisodes, avec les sources de tes addons Stremio déjà installés.</p>
+<p><a id="install" href="manifest.json">Installer dans Stremio</a></p>
+<p>Ou colle cette adresse dans la recherche d'addons : <code id="url"></code></p>
+<script>
+  const url = new URL('manifest.json', location.href);
+  document.getElementById('url').textContent = url.href;
+  document.getElementById('install').href = url.href.replace(/^https?:/, 'stremio:');
+</script>
+</html>
