@@ -89,25 +89,76 @@ const manifest = {
   catalogs: [{ type: 'series', id: ID, name: 'Bleach sans fillers' }],
 };
 
+// Frise des 366 épisodes d'origine : un trait par épisode, en creux si filler.
+const strip = Array.from({ length: TOTAL }, (_, i) => (isFiller(i + 1) ? '<i class="f"></i>' : '<i></i>')).join('');
+const kept = videos.length - sequel.length;
+
 const page = `<!doctype html>
 <html lang="fr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bleach sans fillers</title>
+<title>Bleach sans fillers, addon Stremio</title>
+<meta name="description" content="Bleach sans les épisodes fillers, dans Stremio.">
+<meta property="og:title" content="Bleach sans fillers">
+<meta property="og:description" content="L'addon Stremio qui retire les ${TOTAL - kept} épisodes fillers de Bleach.">
 <style>
-  body { font: 18px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 15vh auto; padding: 0 1.5rem; background: #14110f; color: #f4efe9; }
-  a { display: inline-block; padding: .7rem 1.2rem; background: #f26a1b; color: #14110f; font-weight: 700; text-decoration: none; border-radius: 6px; }
-  code { overflow-wrap: anywhere; }
+  :root { --paper: #f5f4f0; --ink: #141414; --soft: #5c5a55; --hot: #c8440a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: clamp(2rem, 9vh, 6rem) 1.25rem 4rem; }
+  h1 { margin: 0 0 1rem; font-size: clamp(2.75rem, 12vw, 5.5rem); line-height: .92; letter-spacing: -.045em; font-weight: 900; }
+  h1 span { display: block; color: var(--hot); }
+  h2 { margin: 3rem 0 .5rem; font-size: 1.25rem; }
+  p { margin: 0 0 1rem; max-width: 36rem; }
+  .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(5px, 1fr)); gap: 3px 2px; margin: 2rem 0 .6rem; }
+  .strip i { height: 18px; background: var(--ink); }
+  .strip .f { background: none; border-bottom: 2px solid #bdb9ae; }
+  .legend { color: var(--soft); font-size: .9375rem; margin-bottom: 2rem; }
+  .btn { display: inline-block; padding: .85rem 1.5rem; background: var(--hot); color: #fff; font: inherit; font-weight: 700; text-decoration: none; }
+  .btn:hover { background: #a83606; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .copy { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .copy input { flex: 1 1 16rem; min-width: 0; padding: .7rem .8rem; border: 1px solid #8d897f; background: #fff; color: var(--ink); font: .9375rem ui-monospace, monospace; }
+  .copy button { padding: .7rem 1.1rem; border: 0; background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  a { color: var(--hot); }
+  footer { margin-top: 3rem; color: var(--soft); font-size: .875rem; }
 </style>
-<h1>Bleach sans fillers</h1>
-<p>${videos.length} épisodes, avec les sources de tes addons Stremio déjà installés.</p>
-<p><a id="install" href="manifest.json">Installer dans Stremio</a></p>
-<p>Ou colle cette adresse dans la recherche d'addons : <code id="url"></code></p>
+</head>
+<body>
+<main>
+  <h1>Bleach <span>sans fillers</span></h1>
+  <p>Un addon Stremio qui garde l'histoire et retire ${TOTAL - kept} épisodes fillers. Thousand-Year Blood War suit directement la série d'origine.</p>
+  <div class="strip" aria-hidden="true">${strip}</div>
+  <p class="legend">Les ${TOTAL} épisodes d'origine : ${kept} gardés (pleins), ${TOTAL - kept} retirés (creux). Avec les ${sequel.length} de Thousand-Year Blood War, il en reste ${videos.length} à regarder.</p>
+  <p><a class="btn" id="install" href="manifest.json">Installer dans Stremio</a></p>
+
+  <h2>Le bouton ne fait rien ?</h2>
+  <p>Copie cette adresse et colle-la dans la recherche d'addons de Stremio.</p>
+  <div class="copy">
+    <input id="url" readonly aria-label="Adresse de l'addon">
+    <button id="copy" type="button">Copier</button>
+  </div>
+
+  <h2>À savoir</h2>
+  <p>L'addon ne contient aucune vidéo. Stremio cherche les épisodes dans les addons de sources que tu as déjà installés.</p>
+  <p>Ouvre la fiche « Bleach (sans fillers) », pas la fiche « Bleach » habituelle.</p>
+
+  <footer>Projet de fan, non officiel. Liste des fillers d'après <a href="https://www.animefillerlist.com/shows/bleach">Anime Filler List</a>. <a href="https://github.com/JulienHem/bleach-sans-fillers">Code source</a></footer>
+</main>
 <script>
-  const url = new URL('manifest.json', location.href);
-  document.getElementById('url').textContent = url.href;
-  document.getElementById('install').href = url.href.replace(/^https?:/, 'stremio:');
+  const url = new URL('manifest.json', location.href).href;
+  const field = document.getElementById('url');
+  const button = document.getElementById('copy');
+  field.value = url;
+  document.getElementById('install').href = url.replace(/^https?:/, 'stremio:');
+  button.addEventListener('click', async () => {
+    field.select();
+    try { await navigator.clipboard.writeText(url); button.textContent = 'Copié'; }
+    catch { button.textContent = 'Fais Ctrl+C'; }
+  });
 </script>
+</body>
 </html>
 `;
 
