@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bleach sans fillers, addon Stremio</title>
+<meta name="description" content="Bleach sans les épisodes fillers, dans Stremio.">
+<meta property="og:title" content="Bleach sans fillers">
+<meta property="og:description" content="L'addon Stremio qui retire les 162 épisodes fillers de Bleach.">
+<style>
+  :root { --paper: #f5f4f0; --ink: #141414; --soft: #5c5a55; --hot: #c8440a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: clamp(2rem, 9vh, 6rem) 1.25rem 4rem; }
+  h1 { margin: 0 0 1rem; font-size: clamp(2.75rem, 12vw, 5.5rem); line-height: .92; letter-spacing: -.045em; font-weight: 900; }
+  h1 span { display: block; color: var(--hot); }
+  h2 { margin: 3rem 0 .5rem; font-size: 1.25rem; }
+  p { margin: 0 0 1rem; max-width: 36rem; }
+  .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(5px, 1fr)); gap: 3px 2px; margin: 2rem 0 .6rem; }
+  .strip i { height: 18px; background: var(--ink); }
+  .strip .f { background: none; border-bottom: 2px solid #bdb9ae; }
+  .legend { color: var(--soft); font-size: .9375rem; margin-bottom: 2rem; }
+  .btn { display: inline-block; padding: .85rem 1.5rem; background: var(--hot); color: #fff; font: inherit; font-weight: 700; text-decoration: none; }
+  .btn:hover { background: #a83606; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .copy { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .copy input { flex: 1 1 16rem; min-width: 0; padding: .7rem .8rem; border: 1px solid #8d897f; background: #fff; color: var(--ink); font: .9375rem ui-monospace, monospace; }
+  .copy button { padding: .7rem 1.1rem; border: 0; background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  a { color: var(--hot); }
+  footer { margin-top: 3rem; color: var(--soft); font-size: .875rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bleach <span>sans fillers</span></h1>
+  <p>Un addon Stremio qui garde l'histoire et retire 162 épisodes fillers. Thousand-Year Blood War suit directement la série d'origine.</p>
+  <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="legend">Les 366 épisodes d'origine : 204 gardés (pleins), 162 retirés (creux). Avec les 50 de Thousand-Year Blood War, il en reste 254 à regarder.</p>
+  <p><a class="btn" id="install" href="docs/manifest.json">Installer dans Stremio</a></p>
+
+  <h2>Le bouton ne fait rien ?</h2>
+  <p>Copie cette adresse et colle-la dans la recherche d'addons de Stremio.</p>
+  <div class="copy">
+    <input id="url" readonly aria-label="Adresse de l'addon">
+    <button id="copy" type="button">Copier</button>
+  </div>
+
+  <h2>À savoir</h2>
+  <p>L'addon ne contient aucune vidéo. Stremio cherche les épisodes dans les addons de sources que tu as déjà installés.</p>
+  <p>Ouvre la fiche « Bleach (sans fillers) », pas la fiche « Bleach » habituelle.</p>
+
+  <footer>Projet de fan, non officiel. Liste des fillers d'après <a href="https://www.animefillerlist.com/shows/bleach">Anime Filler List</a>. <a href="https://github.com/JulienHem/bleach-sans-fillers">Code source</a></footer>
+</main>
+<script>
+  const url = new URL('docs/manifest.json', location.href).href;
+  const field = document.getElementById('url');
+  const button = document.getElementById('copy');
+  field.value = url;
+  document.getElementById('install').href = url.replace(/^https?:/, 'stremio:');
+  button.addEventListener('click', async () => {
+    field.select();
+    try { await navigator.clipboard.writeText(url); button.textContent = 'Copié'; }
+    catch { button.textContent = 'Fais Ctrl+C'; }
+  });
+</script>
+</body>
+</html>

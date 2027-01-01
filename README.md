@@ -8,15 +8,15 @@ donc Stremio cherche les sources dans les addons de streams déjà installés.
 
 ## Installer
 
-Colle cette adresse dans la recherche d'addons de Stremio :
+Ouvre https://julienhem.github.io/bleach-sans-fillers/ et clique sur
+« Installer dans Stremio », ou colle cette adresse dans la recherche d'addons :
 
 ```
-https://cdn.jsdelivr.net/gh/JulienHem/bleach-sans-fillers@main/docs/manifest.json
+https://julienhem.github.io/bleach-sans-fillers/docs/manifest.json
 ```
 
-jsDelivr sert directement le dossier `docs/` de ce dépôt, qui doit rester
-public. Une modification poussée sur `main` peut mettre plusieurs jours à
-apparaître, à cause du cache.
+GitHub Pages publie la racine de la branche `main`. Ne change pas ce réglage :
+les addons déjà installés avec cette adresse cesseraient de fonctionner.
 
 ## Lancer en local
 

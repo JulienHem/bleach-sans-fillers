@@ -93,7 +93,7 @@ const manifest = {
 const strip = Array.from({ length: TOTAL }, (_, i) => (isFiller(i + 1) ? '<i class="f"></i>' : '<i></i>')).join('');
 const kept = videos.length - sequel.length;
 
-const page = `<!doctype html>
+const page = (manifestPath) => `<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -131,7 +131,7 @@ const page = `<!doctype html>
   <p>Un addon Stremio qui garde l'histoire et retire ${TOTAL - kept} épisodes fillers. Thousand-Year Blood War suit directement la série d'origine.</p>
   <div class="strip" aria-hidden="true">${strip}</div>
   <p class="legend">Les ${TOTAL} épisodes d'origine : ${kept} gardés (pleins), ${TOTAL - kept} retirés (creux). Avec les ${sequel.length} de Thousand-Year Blood War, il en reste ${videos.length} à regarder.</p>
-  <p><a class="btn" id="install" href="manifest.json">Installer dans Stremio</a></p>
+  <p><a class="btn" id="install" href="${manifestPath}">Installer dans Stremio</a></p>
 
   <h2>Le bouton ne fait rien ?</h2>
   <p>Copie cette adresse et colle-la dans la recherche d'addons de Stremio.</p>
@@ -147,7 +147,7 @@ const page = `<!doctype html>
   <footer>Projet de fan, non officiel. Liste des fillers d'après <a href="https://www.animefillerlist.com/shows/bleach">Anime Filler List</a>. <a href="https://github.com/JulienHem/bleach-sans-fillers">Code source</a></footer>
 </main>
 <script>
-  const url = new URL('manifest.json', location.href).href;
+  const url = new URL('${manifestPath}', location.href).href;
   const field = document.getElementById('url');
   const button = document.getElementById('copy');
   field.value = url;
@@ -172,7 +172,9 @@ await rm(OUT, { recursive: true, force: true });
 await emit('manifest.json', manifest);
 await emit(`catalog/series/${ID}.json`, { metas: [preview] });
 await emit(`meta/series/${ID}.json`, { meta: { ...preview, videos } });
-await emit('index.html', page);
+await emit('index.html', page('manifest.json'));
+// GitHub Pages publie la racine du dépôt : la même page y est donc copiée.
+await writeFile(fileURLToPath(new URL('./index.html', import.meta.url)), page('docs/manifest.json'));
 await emit('.nojekyll', '');
 
 console.log(`${videos.length} épisodes : ${videos.length - sequel.length} de Bleach + ${sequel.length} de Thousand-Year Blood War`);
